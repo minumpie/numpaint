@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Раскраска по номерам — NumPaint</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>NumPaint</h1>
+      <p class="subtitle">Превратите любую картинку в раскраску по номерам</p>
+    </header>
+
+    <main class="main">
+      <section class="upload-section">
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept="image/*" class="file-input-overlay" title="Выбрать изображение">
+          <div class="upload-content" id="uploadContent">
+            <span class="upload-text" id="uploadText">Перетащите изображение сюда или нажмите для выбора</span>
+            <div class="upload-preview" id="uploadPreview" hidden></div>
+          </div>
+        </div>
+        <p class="status-line" id="statusLine" aria-live="polite"></p>
+        <div class="progress-steps" id="progressSteps" hidden aria-live="polite">
+          <p class="progress-steps-title">Процесс генерации</p>
+          <div class="progress-steps-list" id="progressStepsList"></div>
+        </div>
+        <section class="crop-section" id="cropSection" hidden>
+          <p class="crop-caption">Обрежьте изображение по формату и настройте кадр</p>
+          <div class="crop-container" id="cropContainer">
+            <canvas id="cropCanvas"></canvas>
+            <div class="crop-overlay" id="cropOverlay"></div>
+          </div>
+          <div class="crop-toolbar">
+            <div class="crop-tools">
+              <button type="button" id="cropToolPan" class="crop-tool-btn" title="Перемещение">⊞</button>
+              <button type="button" id="cropToolZoomIn" class="crop-tool-btn" title="Приблизить">⊕</button>
+              <button type="button" id="cropToolZoomOut" class="crop-tool-btn" title="Отдалить">⊖</button>
+              <button type="button" id="cropToolFit" class="crop-tool-btn" title="По размеру кадра">⬜</button>
+            </div>
+            <div class="crop-formats">
+              <button type="button" id="formatA4" class="crop-format-btn">Формат A4</button>
+              <button type="button" id="formatA5" class="crop-format-btn">Формат A5</button>
+            </div>
+          </div>
+        </section>
+        <div class="controls">
+          <button type="button" id="processBtn" disabled>Создать раскраску</button>
+        </div>
+      </section>
+
+      <section class="result-section" id="resultSection" hidden>
+        <div class="result-actions">
+          <button type="button" id="downloadSvgBtn" style="display:none">Скачать SVG</button>
+          <button type="button" id="downloadPngBtn">Скачать PNG</button>
+        </div>
+        <div class="process-stages" id="processStages" hidden>
+          <p class="process-stages-title">Как меняется изображение на каждом этапе</p>
+          <div class="process-stages-tabs" id="processStagesTabs"></div>
+          <div class="process-stages-preview" id="processStagesPreview">
+            <img id="processStageImage" alt="Превью этапа" />
+          </div>
+        </div>
+        <div class="canvas-wrapper" id="resultPreview">
+          <canvas id="outputCanvas" style="display:none"></canvas>
+          <object id="svgPreview" type="image/svg+xml" data="" style="max-width:100%;height:auto;display:none"></object>
+        </div>
+        <p class="legend-caption">Цвета по номерам:</p>
+        <div class="legend" id="legend"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
