@@ -39,9 +39,10 @@
   };
 
   const PIPELINE_STEP_NAMES = [
+    'Подготовка изображения',
     'Квантование изображения',
-    'Упрощение границ',
-    'Отслеживание границ',
+    'Очистка карты зон',
+    'Векторизация границ',
     'Сегментация границ',
     'Расстановка меток'
   ];
@@ -671,11 +672,13 @@
       }
       var formData = new FormData();
       formData.append('image', blob, 'image.png');
+      var validateEl = document.getElementById('validateCheckbox');
+      if (validateEl && validateEl.checked) formData.append('validate', 'true');
       setStatus('Обработка на сервере… Подождите.', true, false);
       progressIntervalId = setInterval(function () {
-        currentStep = Math.min(5, currentStep + 1);
+        currentStep = Math.min(6, currentStep + 1);
         setProgressStepActive(currentStep);
-      }, 2800);
+      }, 2500);
 
       var timedOut = false;
       var timeoutId = setTimeout(function () {
